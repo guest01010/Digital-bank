@@ -16,19 +16,21 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     private final UtilisateurRepository utilisateurRepository;
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername(String username)
+            throws UsernameNotFoundException {
+
         Utilisateur user = utilisateurRepository.findByUsername(username);
 
         if (user == null) {
             throw new UsernameNotFoundException("User not found");
         }
 
-        return new User(
+        return new org.springframework.security.core.userdetails.User(
                 user.getUsername(),
                 user.getPassword(),
                 user.getRoles().stream()
                         .map(r -> new SimpleGrantedAuthority("ROLE_" + r.getRole()))
-                        .collect(Collectors.toList())
+                        .toList()
         );
     }
 }

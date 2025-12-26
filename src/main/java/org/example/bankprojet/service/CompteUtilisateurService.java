@@ -1,10 +1,11 @@
-package com.estn.gestsclients.service;
+package org.example.bankprojet.service;
 
-import com.estn.gestsclients.entities.AppRole;
-import com.estn.gestsclients.entities.Utilisateur;
+
+import org.example.bankprojet.Entities.AppRole;
+import org.example.bankprojet.Entities.Utilisateur;
 
 public interface CompteUtilisateurService {
-    Utilisateur addNewUser(String username, String password,String email, String confirmPassword);
+    Utilisateur addNewUser(String username, String password, String email, String confirmPassword);
     AppRole addNewRole(String role);
     void addRoleToUser(String username, String role);
     void removeRoleFromUser(String username, String role);

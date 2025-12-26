@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Cbdto {
-    private Long id;  //id client
+    private Long id;
     private String type;
     private Double sold;
     private String devise;

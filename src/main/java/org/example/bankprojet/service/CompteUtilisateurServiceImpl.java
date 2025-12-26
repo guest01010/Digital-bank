@@ -1,11 +1,11 @@
-package com.estn.gestsclients.service;
+package org.example.bankprojet.service;
 
-import com.estn.gestsclients.entities.AppRole;
-import com.estn.gestsclients.entities.Utilisateur;
-import com.estn.gestsclients.repositories.AppRoleRepository;
-import com.estn.gestsclients.repositories.UtilisateurRepository;
+
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.example.bankprojet.Entities.AppRole;
+import org.example.bankprojet.Entities.Utilisateur;
+import org.example.bankprojet.Reposetories.AppRoleRepository;
+import org.example.bankprojet.Reposetories.UtilisateurRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

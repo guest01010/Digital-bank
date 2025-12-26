@@ -1,53 +1,82 @@
 package org.example.bankprojet;
 
 import org.example.bankprojet.DTO.Cbdto;
-import org.example.bankprojet.DTO.Odto;
 import org.example.bankprojet.Entities.Client;
-import org.example.bankprojet.Entities.CompteCourant;
-import org.example.bankprojet.Entities.Operation;
-import org.example.bankprojet.Entities.StatCompte;
 import org.example.bankprojet.Metier.IOperationsService;
 import org.example.bankprojet.Metier.IcbService;
 import org.example.bankprojet.Reposetories.IClientRepo;
+import org.example.bankprojet.service.CompteUtilisateurService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
-import java.util.Date;
-import java.util.UUID;
-
 @SpringBootApplication
 public class BankProjetApplication {
+    @Bean
+    CommandLineRunner initUsers(CompteUtilisateurService service) {
+        return args -> {
+            service.addNewRole("ADMIN");
+            service.addNewUser("admin", "admin", "amin@gmail.com", "admin");
+            service.addRoleToUser("admin", "ADMIN");
+            service.addNewRole("USER");
+            service.addNewUser("user", "user", "soulayman@gmail.com", "user");
+            service.addRoleToUser("user", "USER");
+        };
+    }
+
 
     public static void main(String[] args) {
         SpringApplication.run(BankProjetApplication.class, args);
     }
+
     @Bean
-    CommandLineRunner start(IClientRepo clientRepo, IcbService cbs, IOperationsService os) {
-        return args1 -> {
+    CommandLineRunner start(
+            IClientRepo clientRepo,
+            IcbService cbService,
+            IOperationsService operationsService
+    ) {
+        return args -> {
 
 
-
-
-
-            Client client =Client.builder().name("yahya essalhi").email("yahya@gmail.com").build();
-            clientRepo.save(client);
-            Client client1 =Client.builder().name("Reda Elbikri").email("reda@gmail.com").build();
+            Client client1 = Client.builder()
+                    .name("amin")
+                    .email("amin@gmail.com")
+                    .build();
             clientRepo.save(client1);
-            Cbdto cbdto = Cbdto.builder().id(1L)
-                    .sold(9000.0).decouvert(0.0).devise("MAD")
-                    .build();
-            cbs.ajouterCompteCourant(cbdto);
-            Cbdto cbdto1= Cbdto.builder().id(1L)
-                    .sold(10000.0).tauxInteret(4.5).devise("MAD")
-                    .build();
-            cbs.ajouterCompteEpargne(cbdto1);
 
-            Cbdto cbdto2 = Cbdto.builder().id(2L)
-                    .sold(91000.0).decouvert(0.0).devise("MAD")
+            Client client2 = Client.builder()
+                    .name("soulayman")
+                    .email("soulayman@gmail.com")
                     .build();
-            cbs.ajouterCompteCourant(cbdto2);
+            clientRepo.save(client2);
+
+
+            Cbdto cc1 = Cbdto.builder()
+                    .id(client1.getId())
+                    .sold(9000.0)
+                    .decouvert(0.0)
+                    .devise("MAD")
+                    .build();
+            cbService.ajouterCompteCourant(cc1);
+
+
+            Cbdto ce1 = Cbdto.builder()
+                    .id(client1.getId())
+                    .sold(10000.0)
+                    .tauxInteret(4.5)
+                    .devise("MAD")
+                    .build();
+            cbService.ajouterCompteEpargne(ce1);
+
+
+            Cbdto cc2 = Cbdto.builder()
+                    .id(client2.getId())
+                    .sold(91000.0)
+                    .decouvert(0.0)
+                    .devise("MAD")
+                    .build();
+            cbService.ajouterCompteCourant(cc2);
 
         };
     }
